@@ -67,7 +67,6 @@ interface SiteProps {
   region: string;
   /** The delegated zone this application answers for, from the DNS stack. */
   zone: IHostedZone;
-  /** The certificate for it, which CloudFront reads from us-east-1. */
   certificate: ICertificate;
 }
 

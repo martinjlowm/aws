@@ -6,7 +6,6 @@ import type { PublicHostedZone } from 'aws-cdk-lib/aws-route53';
 
 const org = parse(process.env.AWS_ORG, organizationIdentifiersSchema);
 
-/** Where the application is served. */
 export const DOMAIN = 'waterline.martinjlowm.dk';
 
 /** The subdomain and its certificate, in the one region CloudFront reads certificates from. */
@@ -27,7 +26,7 @@ export class Dns extends Stack {
     });
 
     this.zone = delegated.zone;
-    // `certificate: true` above is what makes this defined.
+    // Defined because `certificate` is true above.
     this.certificate = delegated.certificate!;
   }
 }

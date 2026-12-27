@@ -10,7 +10,6 @@ export default class extends OrganizationalUnit {
       parent: props.parent,
     });
 
-    // The bucket and the distribution that serve Waterline.
     new Account(scope, 'Waterline', {
       accountName: 'waterline-web',
       parent: this,
