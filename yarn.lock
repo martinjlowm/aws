@@ -390,6 +390,20 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@martinjlowm/aws-waterline@workspace:waterline":
+  version: 0.0.0-use.local
+  resolution: "@martinjlowm/aws-waterline@workspace:waterline"
+  dependencies:
+    "@martinjlowm/aws-constructs": "workspace:*"
+    "@martinjlowm/aws-organization": "workspace:*"
+    aws-cdk: "npm:^2.173.4"
+    aws-cdk-lib: "npm:^2.173.4"
+    cdk-nag: "npm:^2.34.23"
+    constructs: "npm:^10.4.2"
+    typescript: "npm:^5.7.2"
+  languageName: unknown
+  linkType: soft
+
 "@martinjlowm/aws@workspace:.":
   version: 0.0.0-use.local
   resolution: "@martinjlowm/aws@workspace:."

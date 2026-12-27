@@ -9,7 +9,8 @@
     "domains",
     "billing",
     "music",
-    "dubplate"
+    "dubplate",
+    "waterline"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",

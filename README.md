@@ -32,6 +32,10 @@ to the organization will be bootstrapped automatically.
   on the page and it measures every track and writes a FAT32 image both a Pioneer
   and a Denon player will read. Nothing is uploaded and there is no compute in
   the stack. Served at `dubplate.martinjlowm.dk`. See `dubplate/README.md`.
+- `waterline/` hosts [Waterline](https://github.com/martinjlowm/waterline), which plans
+  plant watering in Google Calendar. The application is in its own repository, and its CI
+  deploys these stacks through OpenID Connect. Served at `waterline.martinjlowm.dk`. See
+  `waterline/README.md`.
 
 ## Getting Started
 
