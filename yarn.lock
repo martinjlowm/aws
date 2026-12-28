@@ -408,7 +408,7 @@ __metadata:
   dependencies:
     "@martinjlowm/aws-constructs": "workspace:*"
     "@martinjlowm/aws-organization": "workspace:*"
-    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
+    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.4.1/waterline-0.4.1.tgz"
     aws-cdk: "npm:^2.173.4"
     aws-cdk-lib: "npm:^2.173.4"
     cdk-nag: "npm:^2.34.23"
@@ -436,10 +436,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz":
-  version: 0.2.0
-  resolution: "@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
-  checksum: 10c0/98eaebe87a2e08e41d2b495b75bd61b9b0cb70ad27c03e27fdcdad35fb5ed8c00652ff53eaf07819f871fa658c9e21516381d059ea85f3c770beaa85931b9eba
+"@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.4.1/waterline-0.4.1.tgz":
+  version: 0.4.1
+  resolution: "@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.4.1/waterline-0.4.1.tgz"
+  checksum: 10c0/9f7658b8348534785d2e0bc2174d704fb17beb37afe1f6c5d591aa5b4b7cc65b68fa82d90360857d672f5fa6e64f259b47a7e9953130ff5995eaf6892bc8cf1f
   languageName: node
   linkType: hard
 

@@ -10,6 +10,6 @@
     "typescript": "^5.7.2"
   },
   "dependencies": {
-    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
+    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.4.1/waterline-0.4.1.tgz"
   }
 }
