@@ -35,6 +35,10 @@ synth PROJECT:
 deploy PROJECT *ARGS:
     cd {{PROJECT}} && yarn cdk deploy {{ if ARGS == "" { "'*'" } else { ARGS } }}
 
+# Regenerate .github/workflows from .github/cdk/main.ts
+synth-workflows:
+    yarn workspace @martinjlowm/aws-workflows synth
+
 # The BPM/key-prefixed wav and flac trees, built from the S3 bundles
 music:
     devenv build outputs.music

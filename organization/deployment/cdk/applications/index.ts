@@ -1,6 +1,7 @@
 import { OrganizationalUnit, type OrganizationalUnitProps } from '@pepperize/cdk-organizations';
 import type { Construct } from 'constructs';
 
+import Home from './home/index';
 import Music from './music/index';
 
 export default class extends OrganizationalUnit {
@@ -11,5 +12,6 @@ export default class extends OrganizationalUnit {
     });
 
     new Music(scope, { parent: this });
+    new Home(scope, { parent: this });
   }
 }

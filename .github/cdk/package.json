@@ -1,0 +1,13 @@
+{
+  "name": "@martinjlowm/aws-workflows",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "synth": "bun main.ts"
+  },
+  "devDependencies": {
+    "@factbird/cdkactions": "^2.3.0",
+    "constructs": "^10.4.2",
+    "typescript": "^5.7.2"
+  }
+}

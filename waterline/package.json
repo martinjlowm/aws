@@ -1,0 +1,15 @@
+{
+  "name": "@martinjlowm/aws-waterline",
+  "devDependencies": {
+    "@martinjlowm/aws-constructs": "workspace:*",
+    "@martinjlowm/aws-organization": "workspace:*",
+    "aws-cdk": "^2.173.4",
+    "aws-cdk-lib": "^2.173.4",
+    "cdk-nag": "^2.34.23",
+    "constructs": "^10.4.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
+  }
+}

@@ -10,9 +10,11 @@ Root
 ├── Operations (OU)
 │   └── cdk-bootstrap         delegated administrator for the bootstrap stack set
 └── Applications (OU)
-    └── Music (OU)
-        ├── music-storage     the Beatport bundles
-        └── dubplate-web      the bucket and the distribution serving dubplate
+    ├── Music (OU)
+    │   ├── music-storage     the Beatport bundles
+    │   └── dubplate-web      the bucket and the distribution serving dubplate
+    └── Home (OU)
+        └── waterline-web     the bucket and the distribution serving Waterline
 ```
 
 ---

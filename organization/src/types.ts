@@ -58,6 +58,7 @@ export const organizationIdentifiersSchema = z.object({
     domains: z.string(),
     musicStorage: z.string(),
     dubplateWeb: z.string(),
+    waterlineWeb: z.string(),
   }),
 });
 
