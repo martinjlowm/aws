@@ -2,7 +2,7 @@
 # Manual changes might be lost - proceed with caution!
 
 __metadata:
-  version: 9
+  version: 10
   cacheKey: 10c0
 
 "@aws-cdk/asset-awscli-v1@npm:2.2.292":
@@ -281,6 +281,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@factbird/cdkactions@npm:^2.3.0":
+  version: 2.3.0
+  resolution: "@factbird/cdkactions@npm:2.3.0"
+  dependencies:
+    js-yaml: "npm:^4.0.0"
+    ts-dedent: "npm:^2.2.0"
+  peerDependencies:
+    constructs: ^10.4.2
+  checksum: 10c0/75d66b4d3efb0adb87def3299e038309d36098063df5b46eb3985ecf9b98fab897efda5e3a7b0d0ada052eacab1981c992c7eef84ab6aa25405e8b53f807ca47
+  languageName: node
+  linkType: hard
+
 "@martinjlowm/aws-billing@workspace:billing":
   version: 0.0.0-use.local
   resolution: "@martinjlowm/aws-billing@workspace:billing"
@@ -396,9 +408,20 @@ __metadata:
   dependencies:
     "@martinjlowm/aws-constructs": "workspace:*"
     "@martinjlowm/aws-organization": "workspace:*"
+    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
     aws-cdk: "npm:^2.173.4"
     aws-cdk-lib: "npm:^2.173.4"
     cdk-nag: "npm:^2.34.23"
+    constructs: "npm:^10.4.2"
+    typescript: "npm:^5.7.2"
+  languageName: unknown
+  linkType: soft
+
+"@martinjlowm/aws-workflows@workspace:.github/cdk":
+  version: 0.0.0-use.local
+  resolution: "@martinjlowm/aws-workflows@workspace:.github/cdk"
+  dependencies:
+    "@factbird/cdkactions": "npm:^2.3.0"
     constructs: "npm:^10.4.2"
     typescript: "npm:^5.7.2"
   languageName: unknown
@@ -412,6 +435,13 @@ __metadata:
     typescript: "npm:^5.7.2"
   languageName: unknown
   linkType: soft
+
+"@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz":
+  version: 0.2.0
+  resolution: "@martinjlowm/waterline@https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
+  checksum: 10c0/98eaebe87a2e08e41d2b495b75bd61b9b0cb70ad27c03e27fdcdad35fb5ed8c00652ff53eaf07819f871fa658c9e21516381d059ea85f3c770beaa85931b9eba
+  languageName: node
+  linkType: hard
 
 "@pepperize/cdk-organizations@npm:^0.7.971":
   version: 0.7.988
@@ -512,6 +542,13 @@ __metadata:
   dependencies:
     undici-types: "npm:~6.21.0"
   checksum: 10c0/f2ba54d3d1fb92e1c57c78d32c3a17655b1e87363b707136f55c422b4838d4054901ce5d27f75bb0e5ecb7ebfee3804e0987822d22b473473008091857a09353
+  languageName: node
+  linkType: hard
+
+"argparse@npm:^2.0.1":
+  version: 2.0.1
+  resolution: "argparse@npm:2.0.1"
+  checksum: 10c0/c5640c2d89045371c7cedd6a70212a04e360fd34d6edeae32f6952c63949e3525ea77dbec0289d8213a99bbaeab5abfa860b5c12cf88a2e6cf8106e90dd27a7e
   languageName: node
   linkType: hard
 
@@ -640,6 +677,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-yaml@npm:^4.0.0":
+  version: 4.3.3
+  resolution: "js-yaml@npm:4.3.3"
+  dependencies:
+    argparse: "npm:^2.0.1"
+  bin:
+    js-yaml: bin/js-yaml.js
+  checksum: 10c0/263e4a8fbb922b005e4a5bd171b5695e3fb3e1f689b9cb63cbf07a004289a37ce4dcdd3e5b2a414fbf00d29d2be5734484598dfb4c50235622d71b08b9bc0894
+  languageName: node
+  linkType: hard
+
 "json-source-map@npm:^0.6.1":
   version: 0.6.1
   resolution: "json-source-map@npm:0.6.1"
@@ -741,6 +789,13 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
+  languageName: node
+  linkType: hard
+
+"ts-dedent@npm:^2.2.0":
+  version: 2.3.0
+  resolution: "ts-dedent@npm:2.3.0"
+  checksum: 10c0/bfc3331e0740191c0134fb526e7f01e16657e50955c9395de14703c6ef17119c91651fa044cf558dc9c1dbb0fe1b2a74e303aeebcbd5e3b31acd14f72f545a54
   languageName: node
   linkType: hard
 

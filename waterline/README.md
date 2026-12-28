@@ -1,8 +1,9 @@
 # Waterline on AWS
 
 The hosting for [Waterline](https://github.com/martinjlowm/waterline), served at
-**waterline.martinjlowm.dk**. The application is in its own repository. This project holds
-three stacks in the `waterline-web` account, and no compute.
+**waterline.martinjlowm.dk**. That repository builds the page and releases it as a package.
+This project pins one release, configures it and deploys it. It holds three stacks in the
+`waterline-web` account, and no compute.
 
 ---
 
@@ -10,7 +11,7 @@ three stacks in the `waterline-web` account, and no compute.
 
 ### Deploy for the first time
 
-You need the management account assumed, and a checkout of `waterline` beside this one.
+You need the management account assumed.
 
 1. Create the account and read it back.
 
@@ -19,11 +20,8 @@ You need the management account assumed, and a checkout of `waterline` beside th
    direnv reload
    ```
 
-2. Build the application.
-
-   ```sh
-   (cd ../waterline && direnv exec . just build)
-   ```
+2. Set `googleClientId` in `config.json`. The README of `martinjlowm/waterline` says how to
+   create it.
 
 3. Deploy all three stacks.
 
@@ -32,17 +30,26 @@ You need the management account assumed, and a checkout of `waterline` beside th
    just deploy waterline
    ```
 
-4. In the Actions settings of `martinjlowm/waterline`, set the variable `AWS_DEPLOY_ROLE_ARN`
+4. In the Actions settings of this repository, set the variable `WATERLINE_DEPLOY_ROLE_ARN`
    to the output of `waterline-deployment`. Set the secret `AWS_ORG` to the output of
    `just org`.
 
-From now on, each push to `main` in `waterline` deploys the site.
+From now on, a merge that changes `waterline/`, `constructs/` or `yarn.lock` deploys the site.
 
-### Change the hosting
+### Deploy a new version of the application
 
-Merge the change here, then run the CI workflow of `waterline` by hand. It checks out
-`master` of this repository. If you change `waterline-deployment`, deploy it yourself with
+1. Change the version twice in the `@martinjlowm/waterline` URL in `package.json`.
+2. Run `yarn install`, which records the checksum of the package in `yarn.lock`.
+3. Merge both files.
+
+### Change who can deploy
+
+Change `deployment/stacks/deployment.ts`, merge it, and deploy it yourself with
 `just deploy waterline waterline-deployment`.
+
+### Change the workflow
+
+Change `.github/cdk/main.ts`, run `just synth-workflows` and commit both.
 
 ---
 
@@ -54,20 +61,25 @@ Merge the change here, then run the CI workflow of `waterline` by hand. It check
 | `waterline-dns` | us-east-1 | The delegated zone and the certificate | CI |
 | `waterline-site` | eu-west-1 | The bucket, the distribution and its records | CI |
 
-`WATERLINE_BUNDLE` names the directory to upload. It defaults to `../waterline/app/dist`,
-beside this repository.
+`config.json` holds `googleClientId`. The page downloads this file, so the value is public. While
+it is empty, sign-in is off in the page.
+
+| Actions setting | Kind | Value |
+|---|---|---|
+| `WATERLINE_DEPLOY_ROLE_ARN` | Variable | The output of `waterline-deployment`. The deploy job is skipped while it is empty |
+| `AWS_ORG` | Secret | The JSON that `just org` prints |
 
 ---
 
 ## Explanation
 
-### Why the trust policy has numbers in it
+### Why the application is a pinned package
 
-GitHub puts the numeric owner and repository IDs in the subject of every repository created
-after July 15, 2026. The policy pins the owner ID, which nobody can take over with the name.
+A release changes nothing here until someone pins it. The lock file holds the checksum of the
+package, so what was reviewed is what the workflow uploads.
 
 ### Why CI does not deploy its own role
 
 The workflow names the two stacks it deploys. A normal push therefore never changes who can
-deploy. This guards against accidents, not against an attacker who controls `main`: the CDK
+deploy. This guards against accidents, not against an attacker who controls `master`: the CDK
 bootstrap roles are powerful inside this account. The account holds nothing but this site.

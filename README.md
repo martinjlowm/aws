@@ -33,9 +33,9 @@ to the organization will be bootstrapped automatically.
   and a Denon player will read. Nothing is uploaded and there is no compute in
   the stack. Served at `dubplate.martinjlowm.dk`. See `dubplate/README.md`.
 - `waterline/` hosts [Waterline](https://github.com/martinjlowm/waterline), which plans
-  plant watering in Google Calendar. The application is in its own repository, and its CI
-  deploys these stacks through OpenID Connect. Served at `waterline.martinjlowm.dk`. See
-  `waterline/README.md`.
+  plant watering in Google Calendar. The application is in its own repository, which releases
+  it as a package. This project pins a release, and `.github/workflows` deploys it through
+  OpenID Connect. Served at `waterline.martinjlowm.dk`. See `waterline/README.md`.
 
 ## Getting Started
 
@@ -51,7 +51,7 @@ Rust with the `wasm32-unknown-unknown` target, Trunk, Tailwind and wasm-pack,
 which is what `dubplate/app` is built with.
 
 There are two workspaces at this level and they cover different languages:
-`package.json` lists the CDK projects, `Cargo.toml` lists the Rust crates. Both
+`package.json` lists the CDK projects and `.github/cdk`, `Cargo.toml` lists the Rust crates. Both
 exist so that a lock file and a build directory belong to the repository rather
 than to whichever project happened to arrive first.
 

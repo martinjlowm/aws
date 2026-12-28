@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { App } from '@martinjlowm/aws-constructs';
 import { organizationIdentifiersSchema, parse } from '@martinjlowm/aws-organization';
 import { Duration, RemovalPolicy, Stack } from 'aws-cdk-lib';
@@ -21,18 +21,28 @@ import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets';
 import { BlockPublicAccess, Bucket, BucketEncryption } from 'aws-cdk-lib/aws-s3';
 import { BucketDeployment, CacheControl, Source } from 'aws-cdk-lib/aws-s3-deployment';
 
+import config from '../../config.json';
 import { DOMAIN } from './dns';
 
 const org = parse(process.env.AWS_ORG, organizationIdentifiersSchema);
 
-/** What `just build` writes in a checkout of `waterline` beside this repository. */
-const SIBLING_BUNDLE = join(import.meta.dir, '..', '..', '..', '..', 'waterline', 'app', 'dist');
-const BUNDLE = process.env.WATERLINE_BUNDLE
-  ? resolve(process.env.WATERLINE_BUNDLE)
-  : SIBLING_BUNDLE;
+const BUNDLE = join(
+  dirname(Bun.resolveSync('@martinjlowm/waterline/package.json', import.meta.dir)),
+  'dist',
+);
+/** The file in which the page looks for the identifiers of its host. */
+const CONFIG = 'config.json';
 
-/** Files whose name stays the same when their content changes. Trunk hashes the others. */
-const STABLE_NAMES = ['index.html', 'favicon.svg', 'watering.json'];
+/** Files whose name stays the same when their content changes. The README of the package lists them. */
+const STABLE_NAMES = [
+  'index.html',
+  'favicon.svg',
+  'watering.json',
+  'plants.json',
+  'plants.i8',
+  'recognise.mjs',
+  'recognition-assets.mjs',
+];
 
 /**
  * The inline script that Trunk writes to start the WebAssembly module.
@@ -55,7 +65,7 @@ function contentSecurityPolicy(html: string): string {
     "style-src 'self'",
     "font-src 'self'",
     "img-src 'self' data:",
-    "connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com https://openidconnect.googleapis.com https://my-api.plantnet.org",
+    "connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com https://openidconnect.googleapis.com",
     'frame-src https://accounts.google.com/gsi/',
     "base-uri 'none'",
     "form-action 'none'",
@@ -84,7 +94,7 @@ export class Site extends Stack {
       encryption: BucketEncryption.S3_MANAGED,
       blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
       enforceSSL: true,
-      // A rebuild produces everything in here again.
+      // Deleting the stack loses nothing, because a deployment uploads every file again.
       removalPolicy: RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
     });
@@ -94,7 +104,7 @@ export class Site extends Stack {
       securityHeadersBehavior: {
         contentTypeOptions: { override: true },
         frameOptions: { frameOption: HeadersFrameOption.DENY, override: true },
-        // Google and Pl@ntNet both check which origin calls them.
+        // Sends Google the origin of the page, which it checks before sign-in.
         referrerPolicy: {
           referrerPolicy: HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
           override: true,
@@ -151,16 +161,19 @@ export class Site extends Stack {
       sources: [Source.asset(BUNDLE, { exclude: STABLE_NAMES })],
       destinationBucket: bucket,
       prune: false,
+      // Leaves room to copy the recognition model, which is 89 MB.
+      memoryLimit: 1024,
       cacheControl: [CacheControl.maxAge(Duration.days(365)), CacheControl.immutable()],
     });
 
     const stable = new BucketDeployment(this, 'stable', {
       sources: [
         Source.asset(BUNDLE, { exclude: ['*', ...STABLE_NAMES.map((path) => `!${path}`)] }),
+        Source.jsonData(CONFIG, config),
       ],
       destinationBucket: bucket,
       distribution,
-      distributionPaths: ['/', ...STABLE_NAMES.map((path) => `/${path}`)],
+      distributionPaths: ['/', ...[...STABLE_NAMES, CONFIG].map((path) => `/${path}`)],
       prune: false,
       cacheControl: [CacheControl.noCache()],
     });

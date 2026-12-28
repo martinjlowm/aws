@@ -13,12 +13,11 @@ const org = parse(process.env.AWS_ORG, organizationIdentifiersSchema);
 const GITHUB = 'token.actions.githubusercontent.com';
 
 /**
- * The `sub` claim of a push to `main` in `martinjlowm/waterline`.
+ * The `sub` claim of a workflow run on `master` in this repository.
  *
- * 110860 is the immutable ID of the `martinjlowm` account, so nobody who takes over the
- * name can match this. The wildcard covers only the numeric ID of the repository.
+ * GitHub adds numeric IDs to this claim only for repositories created after July 15, 2026.
  */
-const SUBJECT = 'repo:martinjlowm@110860/waterline@*:ref:refs/heads/main';
+const SUBJECT = 'repo:martinjlowm/aws:ref:refs/heads/master';
 
 /** What `cdk deploy` assumes. Waterline has no container images, so that role is absent. */
 const BOOTSTRAP_ROLES = ['deploy-role', 'file-publishing-role', 'lookup-role'];
@@ -30,8 +29,7 @@ interface DeploymentProps {
 /**
  * The door GitHub Actions comes in through, without a stored key.
  *
- * The workflow never deploys this stack. A push to `waterline` can change the site and not
- * the policy that decides who can change it.
+ * The workflow never deploys this stack, so a merge alone cannot change who can deploy.
  */
 export class Deployment extends Stack {
   constructor(app: App, id: string, props: DeploymentProps) {
@@ -46,11 +44,13 @@ export class Deployment extends Stack {
 
     const role = new Role(this, 'role', {
       roleName: 'WaterlineDeployment',
-      description: 'Assumed by the main branch of martinjlowm/waterline to run cdk deploy',
+      description: 'Assumed by the master branch of martinjlowm/aws to run cdk deploy',
       maxSessionDuration: Duration.hours(1),
       assumedBy: new OpenIdConnectPrincipal(github, {
-        StringEquals: { [`${GITHUB}:aud`]: 'sts.amazonaws.com' },
-        StringLike: { [`${GITHUB}:sub`]: SUBJECT },
+        StringEquals: {
+          [`${GITHUB}:aud`]: 'sts.amazonaws.com',
+          [`${GITHUB}:sub`]: SUBJECT,
+        },
       }),
     });
 
@@ -66,7 +66,7 @@ export class Deployment extends Stack {
 
     new CfnOutput(this, 'role-arn', {
       value: role.roleArn,
-      description: 'AWS_DEPLOY_ROLE_ARN in the Actions variables of martinjlowm/waterline',
+      description: 'WATERLINE_DEPLOY_ROLE_ARN in the Actions variables of martinjlowm/aws',
     });
   }
 }

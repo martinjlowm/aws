@@ -8,5 +8,8 @@
     "cdk-nag": "^2.34.23",
     "constructs": "^10.4.2",
     "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@martinjlowm/waterline": "https://github.com/martinjlowm/waterline/releases/download/v0.2.0/waterline-0.2.0.tgz"
   }
 }
