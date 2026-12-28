@@ -125,7 +125,7 @@ export class Site extends Stack {
         customHeaders: [
           {
             header: 'Permissions-Policy',
-            value: 'camera=(self), microphone=(), geolocation=()',
+            value: 'camera=(self), microphone=(), geolocation=(self)',
             override: true,
           },
           // The consent window reports back to the page that opened it.
